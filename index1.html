@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exponent Game</title>
+    <link rel="stylesheet" href="style.css" />
+    <meta name="theme-color" content="#4CAF50" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+      async
+    ></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Exo+2:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <audio id="bg-music" src="bgm.mp3" loop></audio>
+    <!-- STORY SCREEN -->
+    <section id="app-container">
+      <section id="story-screen" class="screen fade-in">
+        <div id="story-container">
+          <div id="signal-effect">▮▮▮ Receiving transmission...</div>
+          <div id="story-box">
+            <p id="story-text"></p>
+            <span id="loading-dots"></span>
+          </div>
+        </div>
+        <button id="skip-btn">Skip</button>
+      </section>
+
+      <!-- HOME SCREEN -->
+      <section id="home" class="screen fade-in">
+        <div class="center-box">
+          <h1>MATH QUEST</h1>
+          <p class="subtitle">Practice and Master the Laws of Exponents</p>
+
+          <!-- Profile Section -->
+          <div class="profile-box">
+            <h2></h2>
+            <p>Points: <span id="user-points">0</span></p>
+            <p>Rank: <span id="user-rank">Novice</span></p>
+          </div>
+
+          <div class="buttons">
+            <button class="secondary" id="leaderboard-btn">Leaderboard</button>
+            <button class="secondary" id="lesson-btn">Lessons</button>
+            <button class="primary" id="level1-btn">Level 1</button>
+            <button class="secondary" id="level2-btn">Level 2</button>
+            <button class="secondary" id="level3-btn">Level 3</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD SCREEN -->
+      <section id="leaderboard-screen" class="screen fade-in">
+        <div class="center-box">
+          <h1>🏆 Global Leaderboard</h1>
+          <table id="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>In-Game Name</th>
+                <th>Total Points</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr>
+                <td colspan="3">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="back-btn" id="leaderboard-back">Back</button>
+        </div>
+      </section>
+
+      <section id="start-screen" class="screen fade-in">
+        <div class="center-box">
+          <h1>Enter Game</h1>
+
+          <label>In-Game Name:</label>
+          <input
+            type="text"
+            id="ign-input"
+            placeholder="Enter your IGN"
+            required
+          />
+
+          <button id="request-access-btn">Request Access</button>
+          <p id="request-status"></p>
+        </div>
+      </section>
+
+      <!-- Info Button -->
+      <div id="info-btn">i</div>
+
+      <!-- Info Modal -->
+      <div id="info-modal">
+        <div class="info-content">
+          <span id="close-info">&times;</span>
+          <h2>Game Information</h2>
+          <p>Welcome to the Exponent Game! Here’s how to play:</p>
+          <ul>
+            <li>Practice and master the laws of exponents.</li>
+            <li>Earn points by correctly solving problems.</li>
+            <li>Advance through levels and improve your rank.</li>
+            <li>Your in-game name and points are displayed in your profile.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Settings Button -->
+      <div id="settings-btn">⚙️</div>
+
+      <!-- SETTINGS MODAL -->
+      <div id="settings-modal">
+        <div class="settings-content">
+          <span id="close-settings">&times;</span>
+          <br />
+          <h2>Settings ⚙️</h2>
+          <p id="settings-level1"></p>
+          <p id="settings-level2"></p>
+          <p id="settings-level3"></p>
+          <p id="settings-time"></p>
+
+          <ul>
+            <div class="settings-box">
+              <h2>🔊 Music</h2>
+              <label>
+                OFF<input type="checkbox" id="music-toggle" checked />
+                ON
+              </label>
+            </div>
+
+            <div class="settings-box">
+              <h2>🚪 Logout</h2>
+              <button id="logout-btn">Logout</button>
+            </div>
+          </ul>
+        </div>
+      </div>
+
+      <!-- LESSON MENU SCREEN -->
+      <section id="lesson-menu" class="screen fade-in">
+        <div class="center-box">
+          <h1>Lesson Mode</h1>
+          <p>Select your learning path:</p>
+          <div class="buttons">
+            <button class="primary" id="l1-btn">
+              Lesson 1: Introduction to Exponents
+            </button>
+            <button class="primary" id="l2-btn">
+              Lesson 2: Product & Quotient Rules
+            </button>
+            <button class="primary" id="l3-btn">Lesson 3: Power Rules</button>
+            <button class="primary" id="l4-btn">
+              Lesson 4: Zero & Negative Exponents
+            </button>
+            <button class="primary" id="l5-btn">
+              Lesson 5: Combining All Rules
+            </button>
+          </div>
+          <button class="back-btn" id="l8-btn">Home</button>
+        </div>
+      </section>
+
+      <!-- LESSON 1 -->
+      <section id="lesson1" class="screen fade-in">
+        <div class="center-box">
+          <h1 class="lesson-title">Lesson 1: Introduction to Exponents</h1>
+          <hr class="lesson-divider" />
+
+          <div class="lesson-content">
+            <p>
+              In mathematics, <strong>exponents</strong> are a shorthand way of
+              expressing repeated multiplication of the same number. Instead of
+              writing a number multiplied many times, we can use an exponent to
+              represent it compactly.
+            </p>
+
+            <h2>1. Basic Form</h2>
+            <p>The general form of an exponential expression is:</p>
+            <p class="math-display">\( a^n \)</p>
+            <ul>
+              <li>
+                <strong>a</strong> — the <em>base</em> (the number being
+                multiplied)
+              </li>
+              <li>
+                <strong>n</strong> — the <em>exponent</em> (how many times the
+                base is multiplied by itself)
+              </li>
+            </ul>
+
+            <h2>2. Understanding the Concept</h2>
+            <p>
+              Let’s look at some examples of how exponents work in different
+              forms:
+            </p>
+
+            <div class="example-viewer">
+              <div id="currentExample" class="example-box"></div>
+              <button id="nextExampleBtn" class="next-btn">
+                Next Example →
+              </button>
+            </div>
+
+            <h2>3. Key Notes</h2>
+            <ul>
+              <li>\( a^1 = a \)</li>
+              <li>\( a^0 = 1 \), provided \( a \neq 0 \)</li>
+              <li>\( a^{-n} = \frac{1}{a^n} \)</li>
+            </ul>
+
+            <h2>4. Real-World Use</h2>
+            <p>
+              Exponents appear in science (e.g., \( 6.02 \times 10^{23} \)),
+              computing (\( 2^{10} = 1024 \)), and finance (\( (1 + r)^t \) for
+              compound interest).
+            </p>
+          </div>
+
+          <button class="l-back-btn" onclick="show('lesson-menu')">
+            ← Back
+          </button>
+        </div>
+      </section>
+
+      <!-- LESSON 2 -->
+      <section id="lesson2" class="screen fade-in">
+        <div class="center-box">
+          <h1 class="lesson-title">Lesson 2: Product & Quotient Rules</h1>
+          <hr class="lesson-divider" />
+
+          <div class="lesson-content">
+            <p>
+              When multiplying or dividing exponential expressions with the same
+              base, we can simplify using the <strong>Product Rule</strong> and
+              the <strong>Quotient Rule</strong>.
+            </p>
+
+            <h2>1. Product Rule (same base)</h2>
+            <p>If \(a\) is a nonzero base and \(m,n\) are integers:</p>
+            <p class="math-display">\( a^m \times a^n = a^{m+n} \)</p>
+            <p>
+              <em>Reason:</em> multiplying means adding repeated factors of the
+              base.
+            </p>
+
+            <h2>2. Quotient Rule (same base)</h2>
+
+            <p>For nonzero \(a\):</p>
+
+            <p>\[ \frac{a^m}{a^n} = a^{m-n} \]</p>
+
+            <p>
+              <em>Note:</em> if \( m < n \) the result is a negative exponent
+              (or a fraction).
+            </p>
+
+            <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+            <h2>3. Variations & important forms</h2>
+            <ul>
+              <li>
+                \( a^m a^n = a^{m+n} \) — works for integer, rational exponents
+                (with domain caution).
+              </li>
+              <li>
+                \( \dfrac{a^m}{b^m} = \left(\dfrac{a}{b}\right)^m \) — same
+                exponent across different bases.
+              </li>
+              <li>
+                \( (ab)^m = a^m b^m \) — power of a product (connects to Product
+                Rule).
+              </li>
+              <li>
+                \( \left(\dfrac{a}{b}\right)^m = \dfrac{a^m}{b^m} \) — power of
+                a quotient.
+              </li>
+            </ul>
+
+            <h2>4. Edge cases & domain</h2>
+            <ul>
+              <li>
+                If \(a = 0\), \(0^0\) is indeterminate — avoid using the rules
+                at that point.
+              </li>
+              <li>
+                For rational exponents, consider principal roots and domain
+                restrictions.
+              </li>
+            </ul>
+
+            <h2>5. Examples (one at a time)</h2>
+            <div class="example-viewer">
+              <div id="currentExample2" class="example-box"></div>
+              <div style="display: flex; gap: 0.6rem; margin-top: 0.6rem">
+                <button id="nextExample2Btn" class="next-btn">
+                  Next Example →
+                </button>
+              </div>
+            </div>
+
+            <h2>6. Worked summary</h2>
+            <p>
+              Use the product rule to combine exponents when bases match; use
+              quotient rule to subtract exponents when dividing same bases. When
+              bases differ but exponents match, use power-of-product/quotient
+              forms.
+            </p>
+          </div>
+
+          <button class="l-back-btn" onclick="show('lesson-menu')">
+            ← Back
+          </button>
+        </div>
+      </section>
+
+      <!-- LESSON 3 -->
+      <section id="lesson3" class="screen fade-in">
+        <div class="center-box">
+          <h1 class="lesson-title">Lesson 3: Power Rules</h1>
+          <hr class="lesson-divider" />
+
+          <div class="lesson-content">
+            <p>
+              Power rules help simplify expressions where exponents are applied
+              to products, quotients, or other powers.
+            </p>
+
+            <h2>1. Power of a Product</h2>
+            <p>\((ab)^m = a^m b^m\)</p>
+
+            <h2>2. Power of a Quotient</h2>
+            <p>\(\left(\frac{a}{b}\right)^m = \frac{a^m}{b^m}\)</p>
+
+            <h2>3. Power of a Power</h2>
+            <p>\((a^m)^n = a^{m \cdot n}\)</p>
+
+            <h2>4. Examples (one at a time)</h2>
+            <div class="example-viewer">
+              <div id="currentExample3" class="example-box"></div>
+              <div style="display: flex; gap: 0.6rem; margin-top: 0.6rem">
+                <button id="nextExample3Btn" class="next-btn">
+                  Next Example →
+                </button>
+              </div>
+            </div>
+
+            <h2>5. Worked Summary</h2>
+            <p>
+              Apply the power rules to simplify: multiply exponents when raising
+              a product to a power, distribute the power over quotients, and
+              multiply exponents for powers of powers.
+            </p>
+          </div>
+
+          <button class="l-back-btn" onclick="show('lesson-menu')">
+            ← Back
+          </button>
+        </div>
+      </section>
+
+      <!-- LESSON 4 -->
+      <section id="lesson4" class="screen fade-in">
+        <div class="center-box">
+          <h1 class="lesson-title">Lesson 4: Zero & Negative Exponents</h1>
+          <hr class="lesson-divider" />
+
+          <div class="lesson-content">
+            <p>
+              Exponents can be zero or negative. Understanding these rules helps
+              simplify expressions and avoid mistakes.
+            </p>
+
+            <h2>1. Zero Exponent Rule</h2>
+            <p>For any nonzero base \(a\):</p>
+            <p class="math-display">\[ a^0 = 1 \]</p>
+            <p>
+              <em>Reason:</em> Any number divided by itself equals 1, so using
+              the quotient rule with equal exponents gives 1.
+            </p>
+
+            <h2>2. Negative Exponent Rule</h2>
+            <p>For any nonzero base \(a\) and positive integer \(n\):</p>
+            <p class="math-display">\[ a^{-n} = \frac{1}{a^n} \]</p>
+            <p>
+              <em>Reason:</em> Negative exponents represent the reciprocal of
+              the positive exponent.
+            </p>
+
+            <h2>3. Examples (one at a time)</h2>
+            <div class="example-viewer">
+              <div id="currentExample4" class="example-box"></div>
+              <div style="display: flex; gap: 0.6rem; margin-top: 0.6rem">
+                <button id="nextExample4Btn" class="next-btn">
+                  Next Example →
+                </button>
+              </div>
+            </div>
+
+            <h2>4. Worked Summary</h2>
+            <p>
+              Use <strong>zero exponent</strong> to simplify any nonzero base to
+              1, and <strong>negative exponent</strong> to rewrite as a
+              reciprocal.
+            </p>
+          </div>
+
+          <button class="l-back-btn" onclick="show('lesson-menu')">
+            ← Back
+          </button>
+        </div>
+      </section>
+
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+      <!-- LESSON 5 -->
+      <section id="lesson5" class="screen fade-in">
+        <div class="center-box">
+          <h1 class="lesson-title">Lesson 5: Combining All Exponent Rules</h1>
+          <hr class="lesson-divider" />
+
+          <div class="lesson-content">
+            <p>
+              In this lesson, we combine
+              <strong>all the exponent rules</strong>: product, quotient, power,
+              zero, and negative exponents to simplify expressions.
+            </p>
+
+            <h2>1. Example Forms</h2>
+            <ul>
+              <li>\( a^m \cdot a^n = a^{m+n} \) — Product Rule</li>
+              <li>\( \frac{a^m}{a^n} = a^{m-n} \) — Quotient Rule</li>
+              <li>\( (a^m)^n = a^{m \cdot n} \) — Power of a Power</li>
+              <li>\( (ab)^m = a^m b^m \) — Power of a Product</li>
+              <li>
+                \( \left(\frac{a}{b}\right)^m = \frac{a^m}{b^m} \) — Power of a
+                Quotient
+              </li>
+              <li>\( a^0 = 1 \) — Zero Exponents</li>
+              <li>\( a^{-n} = \frac{1}{a^n} \) — Negative Exponents</li>
+            </ul>
+
+            <h2>2. Examples (one at a time)</h2>
+            <div class="example-viewer">
+              <div id="currentExample5" class="example-box"></div>
+              <div style="display: flex; gap: 0.6rem; margin-top: 0.6rem">
+                <button id="nextExample5Btn" class="next-btn">
+                  Next Example →
+                </button>
+              </div>
+            </div>
+
+            <h2>3. Worked Summary</h2>
+            <p>
+              To simplify expressions, first look for opportunities to apply
+              product or quotient rules. Then apply power rules to powers of
+              powers, products, or quotients. If zero or negative exponents
+              appear, simplify accordingly.
+            </p>
+          </div>
+
+          <button class="l-back-btn" onclick="show('lesson-menu')">
+            ← Back
+          </button>
+        </div>
+      </section>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+      <!-- LEVEL 1 PRE-START SCREEN -->
+      <section id="level1-start-screen" class="screen fade-in">
+        <div class="center-box">
+          <h1>The Chamber of Exponentia</h1>
+          <p>
+            Mission: Your task is simple—Spot the right law. Identify the laws
+            that should be applied to simplify the given expression. Every move
+            counts!
+          </p>
+          <div class="buttons">
+            <button id="level1-start-btn" class="primary">Start</button>
+            <button class="back-btn">Home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEVEL 1 GAME SCREEN -->
+      <section id="level1-screen" class="screen fade-in">
+        <div class="center-box">
+          <div class="game-header">
+            <div class="health-bar-wrapper">
+              <div id="health-text1">0%</div>
+              <div class="health-bar-container">
+                <div class="health-bar" id="health-bar1"></div>
+              </div>
+            </div>
+            <p>Identify the law used</p>
+            <h2 id="problem">Problem goes here</h2>
+            <p id="feedback"></p>
+            <div id="choices-container"></div>
+            <button id="next-btn" class="hidden">Next ▶</button>
+            <button class="back-btn1">Back</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEVEL 2 PRE-START SCREEN -->
+      <section id="level2-start-screen" class="screen fade-in">
+        <div class="center-box">
+          <h1>The Arena of Exponentia</h1>
+          <p>
+            Mission: It’s time to think and act. Identify the law AND apply it
+            to simplify the expression. Get ready to see the power of math in
+            action!
+          </p>
+          <div class="buttons">
+            <button id="level2-start-btn" class="primary">Start</button>
+            <button class="back-btn" id="back-level2">Home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEVEL 2 GAME SCREEN -->
+      <section id="level2-screen" class="screen fade-in">
+        <div class="center-box">
+          <div class="game-header">
+            <div class="health-bar-wrapper">
+              <div id="health-text2">0%</div>
+              <div class="health-bar-container">
+                <div class="health-bar" id="health-bar2"></div>
+              </div>
+            </div>
+            <p id="phase-title2">Phase Title</p>
+            <h2 id="problem2">Problem will appear here</h2>
+            <p id="feedback2" class="hidden"></p>
+            <div id="choices-container2" class="choices"></div>
+            <button id="next-btn2" class="hidden">Next ▶</button>
+            <button class="back-btn2">Back</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEVEL 3 PRE-START SCREEN -->
+      <section id="level3-start-screen" class="screen fade-in">
+        <div class="center-box">
+          <h1>The Throne of Exponentia</h1>
+          <p>
+            Mission: This is where you shine—you need to identify all the laws
+            needed and apply them to completely simplify the expression. The
+            more laws you master, the greater the challenge!
+          </p>
+          <div class="buttons">
+            <button id="level3-start-btn" class="primary">Start</button>
+            <button class="back-btn" id="back-level3">Home</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEVEL 3 GAME SCREEN -->
+      <section id="level3-screen" class="screen fade-in">
+        <div class="center-box">
+          <div class="game-header">
+            <div class="health-bar-wrapper">
+              <div id="level3-health-text">0%</div>
+              <div class="health-bar-container">
+                <div class="health-bar" id="level3-health-bar"></div>
+              </div>
+            </div>
+          </div>
+          <p id="level3-phase-title">Phase Title</p>
+          <h2 id="level3-problem">Problem will appear here</h2>
+          <p id="level3-feedback"></p>
+          <div id="level3-choices-container"></div>
+          <button id="level3-submit-btn" class="primary hidden">
+            Submit Choices
+          </button>
+          <button id="level3-next-btn" class="hidden">Next ▶</button>
+          <button class="back-btn3">Back</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================================
+     🔥 FIREBASE INITIALIZATION
+================================ -->
+    <script type="module">
+      // ===============================
+      // FIREBASE SETUP (index1.html)
+      // ===============================
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+      import {
+        getDatabase,
+        ref,
+        set,
+        get,
+        update,
+        onValue,
+      } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+      // ✅ Firebase config
+      const firebaseConfig = {
+        apiKey: "AIzaSyDeWZqNG_5xHeSWXRG-lOU7_KJ4SwqPnAA",
+        authDomain: "exponentia-game.firebaseapp.com",
+        databaseURL: "https://exponentia-game-default-rtdb.firebaseio.com",
+        projectId: "exponentia-game",
+        storageBucket: "exponentia-game.firebasestorage.app",
+        messagingSenderId: "663846217085",
+        appId: "1:663846217085:web:ec5aefec36dad958599814",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+
+      // Make Firebase helpers globally available
+      window._app = app;
+      window._db = db;
+      window._ref = ref;
+      window._set = set;
+      window._get = get;
+      window._update = update;
+      window._onValue = onValue;
+
+      const currentCode = localStorage.getItem("eg_accessCode");
+      const currentIgn = localStorage.getItem("eg_currentIgn");
+
+      if (currentCode) {
+        // Skip Firebase watcher for tester accounts
+        if (currentCode === "TESTER123") {
+          console.log("Tester login detected — skipping Firebase watcher.");
+          startGameForTester(); // start your game normally
+        } else {
+          const codeRef = ref(db, "accessCodes/" + currentCode);
+          onValue(codeRef, (snapshot) => {
+            const data = snapshot.val();
+            if (!data || data.revoked || data.usedBy !== currentIgn) {
+              alert(
+                "⚠️ Your session has expired or been revoked by the admin."
+              );
+              localStorage.clear();
+              window.location.href = "index.html";
+            }
+          });
+
+          startGameForPlayer(); // start normal player game
+        }
+      }
+    </script>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>

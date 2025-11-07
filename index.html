@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exponent Game - Login</title>
+    <style>
+      /* ===============================
+      BASE STYLES
+      ================================ */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #3b0a45, #150020);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .screen {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+      }
+
+      .fade-in {
+        animation: fadeIn 0.8s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.97);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .center-box {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.08);
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+      }
+
+      .center-box h1 {
+        font-size: 1.8rem;
+        color: #ffd860;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px #ffd86080;
+      }
+
+      .center-box p {
+        font-size: 0.9rem;
+        color: #ddd;
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        font-size: 0.9rem;
+        color: #fff;
+        text-align: left;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 12px 14px;
+        margin-bottom: 18px;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+      }
+
+      input[type="text"]:focus,
+      input[type="password"]:focus {
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 10px #ffd86050;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px 0;
+        background: linear-gradient(90deg, #ffb347, #ffcc33);
+        color: #222;
+        font-weight: 600;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 1rem;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+      }
+
+      button:hover {
+        background: linear-gradient(90deg, #ffd860, #ffeb3b);
+        transform: translateY(-2px);
+        box-shadow: 0 0 15px #ffd86090;
+      }
+
+      .status-msg {
+        margin-top: 15px;
+        font-size: 0.95rem;
+        min-height: 20px;
+      }
+
+      .tab-buttons {
+        display: flex;
+        justify-content: space-around;
+        margin-bottom: 20px;
+      }
+
+      .tab-buttons button {
+        width: 48%;
+        padding: 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tab-buttons button.active {
+        background: linear-gradient(90deg, #ffb347, #ffcc33);
+        color: #222;
+      }
+
+      @media (max-width: 480px) {
+        .center-box {
+          padding: 30px;
+          border-radius: 15px;
+        }
+
+        .center-box h1 {
+          font-size: 1.5rem;
+        }
+
+        button {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section id="login-screen" class="screen fade-in">
+      <div class="center-box">
+        <h1>🔑 Exponentia Access</h1>
+        <div class="tab-buttons">
+          <button id="player-tab" class="active">Player</button>
+          <button id="admin-tab">Admin</button>
+        </div>
+
+        <!-- PLAYER LOGIN -->
+        <div id="player-login">
+          <p>Enter your in-game name and access code.</p>
+          <label for="login-ign">In-Game Name:</label>
+          <input
+            type="text"
+            id="login-ign"
+            placeholder="Enter your IGN"
+            required
+          />
+
+          <label for="login-code">Access Code:</label>
+          <input
+            type="text"
+            id="login-code"
+            placeholder="Enter your access code"
+            required
+          />
+
+          <button id="login-btn">Login</button>
+          <p id="login-status" class="status-msg"></p>
+        </div>
+
+        <!-- ADMIN LOGIN -->
+        <div id="admin-login" style="display: none">
+          <p>Admin access required.</p>
+          <label for="admin-user">Admin Username:</label>
+          <input
+            type="text"
+            id="admin-user"
+            placeholder="Enter admin username"
+            required
+          />
+
+          <label for="admin-pass">Password:</label>
+          <input
+            type="password"
+            id="admin-pass"
+            placeholder="Enter admin password"
+            required
+          />
+
+          <button id="admin-login-btn">Login as Admin</button>
+          <p id="admin-status" class="status-msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================
+     Firebase + Direct Login Script
+    ================================ -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+      import {
+        getDatabase,
+        ref,
+        get,
+        update,
+        set,
+        onValue,
+      } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+      // Firebase config
+      const firebaseConfig = {
+        apiKey: "AIzaSyDeWZqNG_5xHeSWXRG-lOU7_KJ4SwqPnAA",
+        authDomain: "exponentia-game.firebaseapp.com",
+        databaseURL: "https://exponentia-game-default-rtdb.firebaseio.com",
+        projectId: "exponentia-game",
+        storageBucket: "exponentia-game.firebasestorage.app",
+        messagingSenderId: "663846217085",
+        appId: "1:663846217085:web:ec5aefec36dad958599814",
+      };
+
+      // ✅ Initialize Firebase globally
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
+      window._app = app;
+      window._db = db;
+
+      // Tabs
+      const playerTab = document.getElementById("player-tab");
+      const adminTab = document.getElementById("admin-tab");
+      const playerLogin = document.getElementById("player-login");
+      const adminLogin = document.getElementById("admin-login");
+
+      playerTab.addEventListener("click", () => {
+        playerTab.classList.add("active");
+        adminTab.classList.remove("active");
+        playerLogin.style.display = "block";
+        adminLogin.style.display = "none";
+      });
+
+      adminTab.addEventListener("click", () => {
+        adminTab.classList.add("active");
+        playerTab.classList.remove("active");
+        adminLogin.style.display = "block";
+        playerLogin.style.display = "none";
+      });
+
+      // ===============================
+      // PLAYER LOGIN
+      // ===============================
+      const loginBtn = document.getElementById("login-btn");
+      const loginIGN = document.getElementById("login-ign");
+      const loginCode = document.getElementById("login-code");
+      const loginStatus = document.getElementById("login-status");
+
+      loginBtn.addEventListener("click", async () => {
+        const ign = loginIGN.value.trim();
+        const code = loginCode.value.trim().toUpperCase();
+
+        if (!ign || !code) {
+          loginStatus.textContent = "⚠️ Please enter both IGN and access code.";
+          return;
+        }
+
+        loginStatus.textContent = "⏳ Checking access code...";
+
+        // ===============================
+        // TESTER LOGIN: IGN must also be TESTER
+        // ===============================
+        if (code === "TESTER123" && ign.toUpperCase() === "TESTER") {
+          // save locally only, skip Firebase
+          localStorage.setItem("eg_currentIgn", ign);
+          localStorage.setItem("eg_accessCode", code);
+          localStorage.setItem("eg_deviceId", "TESTER"); // optional
+          localStorage.setItem("eg_isTester", "1"); // flag for game logic
+
+          loginStatus.textContent = "✅ Tester access granted — redirecting…";
+          setTimeout(() => {
+            window.location.href = "index1.html"; // go to game
+          }, 700);
+
+          return; // exit: no Firebase calls
+        }
+
+        try {
+          const codeRef = ref(db, "accessCodes/" + code);
+          const snap = await get(codeRef);
+
+          if (!snap.exists()) {
+            loginStatus.textContent = "❌ Invalid code.";
+            return;
+          }
+
+          const data = snap.val();
+
+          if (data.revoked) {
+            loginStatus.textContent = "🚫 This code has been revoked.";
+            return;
+          }
+
+          if (data.used && data.usedBy !== ign) {
+            loginStatus.textContent =
+              "❌ This code is already used by someone else.";
+            return;
+          }
+
+          // ✅ Mark code as used
+          await update(codeRef, {
+            used: true,
+            usedBy: ign,
+            usedAt: Date.now(),
+          });
+
+          // ✅ Create or update player record in leaderboard
+          const playerRef = ref(db, "leaderboard/" + encodeURIComponent(ign));
+          await set(playerRef, {
+            igname: ign,
+            points: 0,
+            rank: "Novice",
+            level1: 0,
+            level2: 0,
+            level3: 0,
+            timePlayed: "0:00",
+            joinedAt: Date.now(),
+          });
+
+          // ✅ Save locally for session tracking
+          localStorage.setItem("eg_currentIgn", ign);
+          localStorage.setItem("eg_accessCode", code);
+
+          loginStatus.textContent = "✅ Access granted! Redirecting...";
+          setTimeout(() => (window.location.href = "index1.html"), 1000);
+        } catch (err) {
+          console.error("🔥 Login error:", err);
+          loginStatus.textContent = "❌ Something went wrong.";
+        }
+      });
+
+      // ===============================
+      // ADMIN LOGIN
+      // ===============================
+      const adminLoginBtn = document.getElementById("admin-login-btn");
+      const adminUser = document.getElementById("admin-user");
+      const adminPass = document.getElementById("admin-pass");
+      const adminStatus = document.getElementById("admin-status");
+
+      const ADMIN_USERNAME = "admin";
+      const ADMIN_PASSWORD = "exponentia123";
+
+      adminLoginBtn.addEventListener("click", () => {
+        const user = adminUser.value.trim();
+        const pass = adminPass.value.trim();
+
+        if (user === ADMIN_USERNAME && pass === ADMIN_PASSWORD) {
+          adminStatus.textContent = "✅ Welcome, Admin! Redirecting...";
+          setTimeout(() => (window.location.href = "admin.html"), 1000);
+        } else {
+          adminStatus.textContent = "❌ Invalid admin credentials.";
+        }
+
+        // Create a unique device ID (if not already stored)
+        if (!localStorage.getItem("eg_deviceId")) {
+          localStorage.setItem("eg_deviceId", "device-" + crypto.randomUUID());
+        }
+        const deviceId = localStorage.getItem("eg_deviceId");
+      });
+    </script>
+  </body>
+</html>
